@@ -1,3 +1,5 @@
+**[[Home]]**
+
 **Setting Up**
 
 * [[Installing Vagrant]]
