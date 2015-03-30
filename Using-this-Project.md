@@ -2,6 +2,17 @@ This project contains several different Vagrant boxes, to mirror the different e
 
 To setup different environments, you'll need to have **one clone of this repo for each**, in different directories. You can then just checkout the branch for the environment you want to use, checking out a different branch for each clone.
 
+An example directory on your host machine might look like:
+
+```
+- ~/Code
+    - /servers
+        - /tev-staging
+            - Vagrantfile
+        - /tev-production
+            - Vagrantfile
+```
+
 ####Shared folders
 
 You should typically have one shared vhosts directory per box. Each directory will contain the projects that should be run on that box.
