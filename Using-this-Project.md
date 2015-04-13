@@ -20,3 +20,17 @@ You should typically have one shared vhosts directory per box. Each directory wi
 ####Running multiple boxes at once
 
 This project assumes you'll be running one box at a time (i.e stopping a server and starting the next one you want to work on). If you want to run multiple boxes at once, you'll want to change the SSH host and network IP for each.
+
+####Important: SSH Keys
+
+You'll need to ensure that the SSH keys you use to access GitHub are added to to ssh-agent before provisioning a box, otherwise you may get errors when running provisioning scripts that download libraries from GitHub. Assuming you're SSH key is named `id_rsa`, you just need to run:
+
+```sh
+$ ssh-add ~/.ssh/id_rsa
+```
+
+on your host machine. You should only need to do this once, but to be safe you can always check if your keys are loaded before provisioning with:
+
+```sh
+$ sh-add -l
+```
