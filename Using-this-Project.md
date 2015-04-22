@@ -32,5 +32,5 @@ $ ssh-add ~/.ssh/id_rsa
 on your host machine. You should only need to do this once, but to be safe you can always check if your keys are loaded before provisioning with:
 
 ```sh
-$ sh-add -l
+$ ssh-add -l
 ```
