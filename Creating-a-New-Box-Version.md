@@ -1,3 +1,7 @@
+This guide details the process for making a changes to a VM and releasing a new box version for other developers to use.
+
+###The process
+
 ####1. Get a local copy of the VM
 
 Firstly, you'll need a local copy of the provisioning scripts. Just use clone and checkout the branch for the box you want to update.
