@@ -55,6 +55,15 @@ $ vagrant package --output dev-tev-production.box
 
 ####6. Upload the new box version
 
+Finally, you'll need to upload the updated box file to Hashicorp so that it becomes available for everybody to download. To do this:
+
+* Login to Hashicorp and go to the [Vagrant page](https://atlas.hashicorp.com/vagrant)
+* Click on the name of the box you want to update, then click 'New Version' on the left
+* Enter a new box version (additions to the box typically are a new minor version e.g `1.2.0` -> `1.3.0`) and some notes on what's changed, then click 'Create Version'
+* On the next screen, click 'Create new provider' and select 'Virtualbox' from the list. Check the 'upload' radio and upload the box file you created in the previous step. This may take a bit of time. Once the upload is complete, click 'Finish'
+* You'll see your new box version on the listing screen. Click the 'unreleased' link then 'Release version' to release your box
+
+That's it! Developers will now be notified of the new box version when they next bring their VM up.
 
 ###Thanks and useful links
 
