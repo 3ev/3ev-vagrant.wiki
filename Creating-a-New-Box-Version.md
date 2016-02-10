@@ -1,14 +1,55 @@
-1. Clone the repo and checkout the desired branch
-2. Make changes to the provisioning scripts, and commit them
-3. Run `vagrant up` to create a new VM
-4. SSH into the box, and run the following to reduce the size:
-    ````
-    # Clear up aptitude
-    sudo apt-get clean
-    # "zero out" the drive (can take a while)
-    sudo dd if=/dev/zero of=/EMPTY bs=1M
-    sudo rm -f /EMPTY
+####1. Get a local copy of the VM
 
-    # Remove bash history
-    cat /dev/null > ~/.bash_history && history -c && exit
-    ````
+Firstly, you'll need a local copy of the provisioning scripts. Just use clone and checkout the branch for the box you want to update.
+
+```
+$ git clone git@github.com:3ev/3ev-vagrant.git ~/code/dev-tev-production
+$ git checkout -b dev-tev-production origin/dev-tev-production
+```
+
+####2. Update the provisioning scripts
+
+Once you have a local copy, you can make changes to the provisioning scripts. Make sure to keep your changes tidy and format with comments in the same styles as the other declarations.
+
+Once you're done, commit with a useful commit message.
+
+####3. Build the VM
+
+Next, you'll need to build the VM. Just run:
+
+```
+$ vagrant up
+```
+
+as normal, which will create a provision the machine. This will of course, take a while. Once the VM is ready, SSH (with `vagrant ssh`) in and make sure your changes are working as desired (**important!**).
+
+####4. Compress the VM
+
+Once the VM has been provisioned, SSH into it and run the following commands to reduce its size as much as possible:
+
+````
+# Clear up aptitude
+$ sudo apt-get clean
+
+# "zero out" the drive (can take a while)
+$ sudo dd if=/dev/zero of=/EMPTY bs=1M
+$ sudo rm -f /EMPTY
+
+# Remove bash history
+$ cat /dev/null > ~/.bash_history && history -c
+````
+
+####5. Build a box file
+
+Once the VM has been compressed, you can build a box file from. `exit` the VM if you haven't already, and run:
+
+```
+$ vagrant package --output mynew.box
+```
+
+####6. Upload the new box version
+
+
+###Thanks and useful links
+
+* https://scotch.io/tutorials/how-to-create-a-vagrant-base-box-from-an-existing-one
