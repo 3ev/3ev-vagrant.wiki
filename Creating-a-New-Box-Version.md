@@ -48,8 +48,10 @@ $ cat /dev/null > ~/.bash_history && history -c
 Once the VM has been compressed, you can build a box file from. `exit` the VM if you haven't already, and run:
 
 ```
-$ vagrant package --output mynew.box
+$ vagrant package --output dev-tev-production.box
 ```
+
+**Note:** The box name doesn't actually matter here.
 
 ####6. Upload the new box version
 
